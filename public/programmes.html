@@ -2182,7 +2182,7 @@ main{overflow-x:visible;overflow-y:clip}
 #pv .rsvpb b{font:600 14px/1.2 var(--serif);letter-spacing:.01em}
 #pv .rsvpb span{font:600 9px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;opacity:.62}
 [dir="rtl"] #pv .rsvpb span{letter-spacing:.02em;text-transform:none;font-size:11px}</style>
-<script>/* merath build 2026-12-08T17:31:13.578Z — data from Airtable */
+<script>/* merath build 2026-12-08T18:24:08.851Z — data from Airtable */
 
 </script>
 <style>/* programmes ticker, phone — build.mjs */
@@ -3080,7 +3080,7 @@ var PROG=[
   came:{n:41,who:{en:"neighbours, students, and four people who came for the first time",ar:"جيران، طلاب، وأربعةٌ جاؤوا لأول مرة"}},
   said:{q:{en:"So this is what is here.",ar:"إذن هذا ما هنا."},w:{en:"a neighbour, on the stairs",ar:"جارة، على الدرج"}},
   photos:6},
- {id:"GA_LAMMA",src:"04_Sin_80",ak:"gath",en:"Lamma — the winter table",ar:"لمّة — مائدة الشتاء",start:"2026-12-12",loc:{en:"the studio, Tripoli",ar:"الاستوديو، طرابلس"},
+ {id:"GA_LAMMA",tbc:true,src:"04_Sin_80",ak:"gath",en:"Lamma — the winter table",ar:"لمّة — مائدة الشتاء",start:"2027-01-01",end:"2027-01-31",loc:{en:"the studio, Tripoli",ar:"الاستوديو، طرابلس"},
   invite:{en:"One long table, one evening, at the turn of the year. No programme.",ar:"طاولةٌ واحدة طويلة، أمسيةٌ واحدة، عند منعطف السنة. بلا برنامج."},
   table:[],came:null,said:null,photos:0}
 ,
@@ -4403,7 +4403,7 @@ function buildReading(){
     A lane whose nearest record is months out belongs on the scale, not here. The row
     sizes itself to whatever is live rather than always printing five cells. */
  var live=ORD.filter(function(ak){return statusOf(ak).live;});
- var show=live.length?live:ORD.slice(0,1);
+ var nxt=function(ak){var st=statusOf(ak);return (st.p&&!st.live&&sMs(st.p)>NOW)?sMs(st.p):Infinity;};var soon=ORD.filter(function(ak){return live.indexOf(ak)<0&&nxt(ak)-NOW<=21*DAY;}).sort(function(a,b){return nxt(a)-nxt(b);});var show=live.concat(soon);if(!show.length){var near=ORD.slice().sort(function(a,b){return nxt(a)-nxt(b);})[0];show=[nxt(near)<Infinity?near:ORD[0]];}
  el.classList.toggle("few",show.length<3);
  /* on the parent, so the block and its cells read the same count */
  el.style.setProperty("--rdN",show.length);
